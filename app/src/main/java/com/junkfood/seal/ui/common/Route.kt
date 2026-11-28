@@ -4,6 +4,10 @@ object Route {
 
     const val HOME = "home"
     const val DOWNLOADS = "download_history"
+    const val MUSIC_REMOVAL = "music_removal"
+    const val COLLECTIONS = "collections"
+    const val COLLECTION_DETAIL = "collection_detail"
+    const val COLLECTION_ID = "collection_id"
     const val PLAYLIST = "playlist"
     const val SETTINGS = "settings"
     const val FORMAT_SELECTION = "format"

@@ -47,7 +47,7 @@ android {
         applicationId = "com.abdelrahman.nazzilha"
         minSdk = 24
         targetSdk = 35
-        versionCode = 200_000_150
+        versionCode = 200_000_160
         check(versionCode == currentVersionCode)
 
         versionName = baseVersionName
@@ -183,6 +183,7 @@ dependencies {
     implementation(libs.okhttp)
 
     implementation(libs.bundles.youtubedlAndroid)
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 
     implementation(libs.mmkv)
 

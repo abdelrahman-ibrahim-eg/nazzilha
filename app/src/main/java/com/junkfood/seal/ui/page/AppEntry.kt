@@ -45,6 +45,9 @@ import com.junkfood.seal.ui.page.command.TaskListPage
 import com.junkfood.seal.ui.page.command.TaskLogPage
 import com.junkfood.seal.ui.page.downloadv2.configure.DownloadDialogViewModel
 import com.junkfood.seal.ui.page.downloadv2.DownloadPageV2
+import com.junkfood.seal.ui.page.collections.CollectionDetailPage
+import com.junkfood.seal.ui.page.collections.CollectionsPage
+import com.junkfood.seal.ui.page.musicremoval.MusicRemovalPage
 import com.junkfood.seal.ui.page.settings.SettingsPage
 import com.junkfood.seal.ui.page.settings.about.AboutPage
 import com.junkfood.seal.ui.page.settings.about.CreditsPage
@@ -153,6 +156,22 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
                     )
                 }
                 animatedComposable(Route.DOWNLOADS) { VideoListPage { onNavigateBack() } }
+                animatedComposable(Route.MUSIC_REMOVAL) { MusicRemovalPage { onNavigateBack() } }
+                animatedComposable(Route.COLLECTIONS) {
+                    CollectionsPage(
+                        onBack = onNavigateBack,
+                        onOpenCollection = { navController.navigate(Route.COLLECTION_DETAIL id it) },
+                    )
+                }
+                animatedComposable(
+                    Route.COLLECTION_DETAIL arg Route.COLLECTION_ID,
+                    arguments = listOf(navArgument(Route.COLLECTION_ID) { type = NavType.IntType }),
+                ) {
+                    CollectionDetailPage(
+                        collectionId = it.arguments?.getInt(Route.COLLECTION_ID) ?: -1,
+                        onBack = onNavigateBack,
+                    )
+                }
                 animatedComposableVariant(Route.TASK_LIST) {
                     TaskListPage(
                         onNavigateBack = onNavigateBack,

@@ -264,6 +264,7 @@ fun VideoListPage(viewModel: VideoListViewModel = koinViewModel(), onNavigateBac
         }
 
     var showRemoveDialog by remember { mutableStateOf(false) }
+    var showAddToCollectionDialog by remember { mutableStateOf(false) }
     var showBottomSheet by remember { mutableStateOf(false) }
 
     BackHandler(isSelectEnabled || viewState.isSearching) {
@@ -525,6 +526,14 @@ fun VideoListPage(viewModel: VideoListViewModel = koinViewModel(), onNavigateBac
                 scope.launch { sheetState.hide() }.invokeOnCompletion { showBottomSheet = false }
             },
             onDelete = { showRemoveDialog = true },
+            onAddToCollection = { showAddToCollectionDialog = true },
+        )
+    }
+
+    if (showAddToCollectionDialog) {
+        com.junkfood.seal.ui.page.collections.AddToCollectionDialog(
+            videoInfo = currentVideoInfo,
+            onDismissRequest = { showAddToCollectionDialog = false },
         )
     }
 

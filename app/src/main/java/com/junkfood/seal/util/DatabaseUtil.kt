@@ -18,6 +18,9 @@ object DatabaseUtil {
     private const val DATABASE_NAME = "app_database"
     private val db = Room.databaseBuilder(context, AppDatabase::class.java, DATABASE_NAME).build()
     private val dao = db.videoInfoDao()
+    private val collectionDao = db.videoCollectionDao()
+
+    fun getCollectionDao() = collectionDao
 
     fun insertInfo(vararg infoList: DownloadedVideoInfo) {
         applicationScope.launch(Dispatchers.IO) {

@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.PlaylistAdd
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -60,6 +61,7 @@ fun VideoDetailDrawer(
     isFileAvailable: Boolean = true,
     onDismissRequest: () -> Unit = {},
     onDelete: () -> Unit = {},
+    onAddToCollection: () -> Unit = {},
 ) {
     val uriHandler = LocalUriHandler.current
     val view = LocalView.current
@@ -107,6 +109,11 @@ fun VideoDetailDrawer(
                     context.startActivity(Intent.createChooser(this, shareTitle))
                 }
             },
+            onAddToCollection = {
+                view.slightHapticFeedback()
+                onDismissRequest()
+                onAddToCollection()
+            },
         )
     }
 }
@@ -140,6 +147,7 @@ fun VideoDetailDrawerImpl(
     onDelete: () -> Unit = {},
     onOpenLink: () -> Unit = {},
     onShareFile: () -> Unit = {},
+    onAddToCollection: () -> Unit = {},
 ) {
     val clipboardManager = LocalClipboardManager.current
     val context = LocalContext.current
@@ -198,6 +206,11 @@ fun VideoDetailDrawerImpl(
                     onClick = onDelete,
                     icon = Icons.Outlined.Delete,
                     text = stringResource(R.string.remove),
+                )
+                FilledTonalButtonWithIcon(
+                    onClick = onAddToCollection,
+                    icon = Icons.Outlined.PlaylistAdd,
+                    text = stringResource(R.string.add_to_collection),
                 )
                 if (isFileAvailable) {
                     FilledTonalButtonWithIcon(

@@ -219,13 +219,15 @@ fun SuggestedFormatItem(
 
     val title = requestedFormats.joinToString(separator = " + ") { it.format.toString() }
 
+    val isApproxSize = requestedFormats.any { it.fileSize == null }
     val totalFileSize =
         requestedFormats.fold(initial = 0.0) { acc: Double, format: Format ->
             acc +
                 (format.fileSize ?: format.fileSizeApprox ?: (duration * (format.tbr ?: 0.0) * 125))
             // kbps -> bytes 1000/8
         }
-    val fileSizeText = totalFileSize.toFileSizeText()
+    val fileSizeText =
+        (if (isApproxSize) "≈" else "") + totalFileSize.toFileSizeText()
 
     val totalTbr =
         requestedFormats.fold(initial = 0.0) { acc: Double, format: Format ->
@@ -283,8 +285,9 @@ fun FormatItem(
                 else -> "%.2f Mbps".format(tbr / 1024f)
             }
 
+        val isApproxSize = fileSize == null
         val fileSize = fileSize ?: fileSizeApprox ?: (tbr?.times(duration * 125))
-        val fileSizeText = fileSize.toFileSizeText()
+        val fileSizeText = (if (isApproxSize) "≈" else "") + fileSize.toFileSizeText()
 
         val firstLineText = connectWithDelimiter(fileSizeText, tbrText, delimiter = " ")
 

@@ -450,4 +450,30 @@
         <item quantity="one">%d audio</item>
         <item quantity="other">%d audios</item>
     </plurals>
+    <string name="music_removal_title">إزالة الموسيقى</string>
+    <string name="music_removal_disclaimer">بيشيل الموسيقى من الفيديو ويسيب الكلام باستخدام ذكاء اصطناعي على الموبايل نفسه (مش بيتبعت حاجة لأي سيرفر). بطيء: دقيقة صوت ممكن تاخد دقيقة أو أكتر، فسيب التطبيق مفتوح والموبايل على الشاحن. بيشتغل أحسن لما الكلام أعلى من الموسيقى (محاضرات، مقاطع دينية) ومش بيشيل الغناء اللي ورا الكلام. أول مرة بينزّل النموذج (~290MB) على واي فاي يفضل.</string>
+    <string name="music_removal_pick_file">اختار فيديو أو ملف صوت</string>
+    <string name="music_removal_output_video">فيديو بدون موسيقى</string>
+    <string name="music_removal_output_audio">صوت بس بدون موسيقى</string>
+    <string name="music_removal_start">ابدأ إزالة الموسيقى</string>
+    <string name="music_removal_working">جاري إزالة الموسيقى…</string>
+    <string name="music_removal_preparing">جاري التجهيز…</string>
+    <string name="music_removal_encoding">جاري حفظ الملف…</string>
+    <string name="music_removal_model_download">بينزّل نموذج الذكاء الاصطناعي (مرة واحدة)…</string>
+    <string name="music_removal_done">خلص! الملف اتسجل في:</string>
+    <string name="music_removal_error">حصل خطأ</string>
+    <string name="music_removal_cancelled">اتلغى</string>
+    <string name="compress_section_title">ضغط الفيديو لتوفير مساحة</string>
+    <string name="compress_disclaimer">بيصغّر حجم الفيديو بإعادة ترميزه على الموبايل. بطيء (ممكن ياخد وقت قد مدة الفيديو أو أكتر) والجودة بتقل شوية. سيب التطبيق مفتوح والموبايل على الشاحن.</string>
+    <string name="compress_light">ضغط خفيف (جودة أعلى)</string>
+    <string name="compress_balanced">متوازن</string>
+    <string name="compress_smallest">أصغر حجم</string>
+    <string name="compress_start">ابدأ الضغط</string>
+    <string name="compress_working">جاري ضغط الفيديو…</string>
+    <string name="collections_title">قوائم التشغيل</string>
+    <string name="new_collection">قائمة جديدة</string>
+    <string name="new_collection_name">اسم القائمة</string>
+    <string name="create">إنشاء</string>
+    <string name="create_and_add">إنشاء وإضافة</string>
+    <string name="add_to_collection">أضف إلى قائمة</string>
 </resources>
