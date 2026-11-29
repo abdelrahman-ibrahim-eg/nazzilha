@@ -218,6 +218,8 @@ private val BooleanPreferenceDefaults =
         NOTIFICATION to true,
         EMBED_METADATA to true,
         USE_CUSTOM_AUDIO_PRESET to false,
+        // Nazzilha: check for a new build on launch by default
+        AUTO_UPDATE to true,
     )
 
 private val IntPreferenceDefaults =
@@ -231,7 +233,9 @@ private val IntPreferenceDefaults =
         AUDIO_CONVERSION_FORMAT to NOT_SPECIFIED,
         VIDEO_QUALITY to NOT_SPECIFIED,
         VIDEO_FORMAT to FORMAT_QUALITY,
-        UPDATE_CHANNEL to STABLE,
+        // Nazzilha: our builds are published as x.y.z-alpha.n, so the default
+        // "Stable" channel would filter every release out. Default to Preview.
+        UPDATE_CHANNEL to PRE_RELEASE,
         SHOW_SPONSOR_MSG to 0,
         CONVERT_SUBTITLE to NOT_SPECIFIED,
         DOWNLOAD_TYPE_INITIALIZATION to USE_PREVIOUS_SELECTION,

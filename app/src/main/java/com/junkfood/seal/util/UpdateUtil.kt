@@ -74,21 +74,31 @@ object UpdateUtil {
                 }
         }
 
-    private fun getLatestRelease(): Release =
+    /** Version of this release, from its name and falling back to its tag. */
+    private fun Release.versionOrNull(): Version? =
+        name.toVersionOrNull() ?: tagName.toVersionOrNull()
+
+    private fun getLatestRelease(context: Context): Release =
         client.newCall(requestForReleases).execute().body.use {
             val releaseList = jsonFormat.decodeFromString<List<Release>>(it.string())
-            val stable = UPDATE_CHANNEL.getInt() == STABLE
+            // Nazzilha: our builds are published as x.y.z-alpha.n. Only a Stable build sitting on
+            // the Stable channel limits itself to Stable releases; an alpha build (or a Stable
+            // channel value left in prefs by an older install) sees every release.
+            val stableOnly =
+                UPDATE_CHANNEL.getInt() == STABLE && context.getCurrentVersion() is Version.Stable
             val latestRelease =
                 releaseList
-                    .filter { if (stable) it.name.toVersion() is Version.Stable else true }
-                    .maxByOrNull { it.name.toVersion() } ?: throw Exception("null response")
+                    .mapNotNull { release -> release.versionOrNull()?.let { release to it } }
+                    .filter { (_, version) -> !stableOnly || version is Version.Stable }
+                    .maxByOrNull { (_, version) -> version }
+                    ?.first ?: throw Exception("null response")
             latestRelease
         }
 
     fun checkForUpdate(context: Context = App.context): Release? {
         val currentVersion = context.getCurrentVersion()
-        val latestRelease = getLatestRelease()
-        val latestVersion = latestRelease.name.toVersion()
+        val latestRelease = getLatestRelease(context)
+        val latestVersion = latestRelease.versionOrNull() ?: return null
         return if (currentVersion < latestVersion) latestRelease else null
     }
 
@@ -152,7 +162,9 @@ object UpdateUtil {
 
             Log.d(TAG, apkVersion.toString())
 
-            if (apkVersion >= release.name.toVersion()) {
+            val releaseVersion = release.versionOrNull() ?: return@withContext emptyFlow()
+
+            if (apkVersion >= releaseVersion) {
                 return@withContext flow<DownloadStatus> {
                     emit(DownloadStatus.Finished(context.getLatestApk()))
                 }
@@ -261,7 +273,7 @@ object UpdateUtil {
     private val pattern = Pattern.compile("""v?(\d+)\.(\d+)\.(\d+)(-(\w+)\.(\d+))?""")
     private val EMPTY_VERSION = Version.Stable()
 
-    fun String?.toVersion(): Version =
+    fun String?.toVersionOrNull(): Version? =
         this?.run {
             val matcher = pattern.matcher(this)
             if (matcher.find()) {
@@ -275,8 +287,10 @@ object UpdateUtil {
                     "rc" -> Version.ReleaseCandidate(major, minor, patch, buildNumber)
                     else -> Version.Stable(major, minor, patch)
                 }
-            } else EMPTY_VERSION
-        } ?: EMPTY_VERSION
+            } else null
+        }
+
+    fun String?.toVersion(): Version = toVersionOrNull() ?: EMPTY_VERSION
 
     sealed class Version(val major: Int, val minor: Int, val patch: Int, val build: Int = 0) :
         Comparable<Version> {
