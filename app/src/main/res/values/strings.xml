@@ -476,4 +476,21 @@
     <string name="create">إنشاء</string>
     <string name="create_and_add">إنشاء وإضافة</string>
     <string name="add_to_collection">أضف إلى قائمة</string>
+    <string name="collections_subtitle">نظّم تحميلاتك في قوائم على ذوقك</string>
+    <string name="collections_empty_title">مفيش قوائم لسه</string>
+    <string name="collections_empty_body">اعمل أول قائمة وضيف عليها فيديوهاتك وصوتياتك من صفحة التحميلات.</string>
+    <string name="collection_empty_body">القائمة دي فاضية. من صفحة التحميلات، افتح تفاصيل أي فيديو واختار "أضف إلى قائمة".</string>
+    <string name="rename_collection">إعادة تسمية القائمة</string>
+    <string name="delete_collection">حذف القائمة</string>
+    <string name="delete_collection_body">هيتم حذف القائمة بس، الفيديوهات نفسها هتفضل في التحميلات.</string>
+    <string name="added_to_collection">اتضاف للقائمة</string>
+    <plurals name="collection_item_count">
+        <item quantity="zero">فاضية</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصرين</item>
+        <item quantity="few">%d عناصر</item>
+        <item quantity="many">%d عنصر</item>
+        <item quantity="other">%d عنصر</item>
+    </plurals>
+    <string name="app_tagline">حمّلها وخلّيها عندك</string>
 </resources>

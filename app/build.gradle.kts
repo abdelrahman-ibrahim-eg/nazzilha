@@ -47,7 +47,7 @@ android {
         applicationId = "com.abdelrahman.nazzilha"
         minSdk = 24
         targetSdk = 35
-        versionCode = 200_000_160
+        versionCode = 201_000_100
         check(versionCode == currentVersionCode)
 
         versionName = baseVersionName

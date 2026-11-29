@@ -38,4 +38,16 @@ interface VideoCollectionDao {
 
     @Query("SELECT COUNT(*) FROM CollectionItem WHERE collectionId = :collectionId")
     fun getItemCount(collectionId: Int): Flow<Int>
+
+    @Query("UPDATE VideoCollection SET name = :name WHERE id = :collectionId")
+    suspend fun renameCollection(collectionId: Int, name: String)
+
+    @Query(
+        "SELECT ci.collectionId AS collectionId, COUNT(*) AS itemCount, " +
+            "(SELECT v.thumbnailUrl FROM CollectionItem ci2 " +
+            "INNER JOIN DownloadedVideoInfo v ON v.id = ci2.videoId " +
+            "WHERE ci2.collectionId = ci.collectionId ORDER BY ci2.addedAt DESC LIMIT 1) AS coverUrl " +
+            "FROM CollectionItem ci GROUP BY ci.collectionId"
+    )
+    fun getCollectionSummaries(): Flow<List<com.junkfood.seal.database.objects.CollectionSummary>>
 }

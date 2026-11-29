@@ -16,3 +16,9 @@ data class CollectionItem(
     val videoId: Int,
     val addedAt: Long = System.currentTimeMillis(),
 )
+
+data class CollectionSummary(
+    val collectionId: Int,
+    val itemCount: Int,
+    val coverUrl: String?,
+)
